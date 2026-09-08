@@ -1,0 +1,29 @@
+# --- 배포용 zip (원본은 korean-cpa-advisor/ 폴더) ---
+*.zip
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- 공통 ---
+node_modules/
+.next/
+out/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.vercel/
+.superpowers/
+.gstack/
+.playwright-mcp/
+test-results/
+playwright-report/
+*.db
+*.sqlite
