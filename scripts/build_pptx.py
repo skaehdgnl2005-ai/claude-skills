@@ -7,7 +7,7 @@ build_pptx.py — 내부회계관리제도(K-ICFR) 프로세스 플로우차트 
     python build_pptx.py <spec.json> <out.pptx>
 
 입력 JSON 스키마는 reference/spec-schema.md 참고.
-한 개의 서브프로세스 = 슬라이드 1장 (S&W 양식: 머리말표 / 부서 스윔레인 /
+한 개의 서브프로세스 = 슬라이드 1장 (표준 양식: 머리말표 / 부서 스윔레인 /
 흐름 캔버스 / 오른쪽 위험(W)·통제(C) 범례).
 
 여러 서브프로세스를 한 파일에 담으려면 spec 을 {"slides":[ ... ]} 로 주면 됨.
@@ -22,7 +22,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 
-# ---- palette (S&W 양식 근사) -------------------------------------------------
+# ---- palette (표준 양식 근사) -------------------------------------------------
 DARK      = RGBColor(0x3F, 0x3F, 0x3F)
 NODE_FILL = RGBColor(0xD9, 0xE2, 0xF3)
 NODE_LINE = RGBColor(0x5B, 0x9B, 0xD5)
@@ -36,7 +36,7 @@ WHITE     = RGBColor(0xFF, 0xFF, 0xFF)
 BLACK     = RGBColor(0x1A, 0x1A, 0x1A)
 FONT      = "Malgun Gothic"
 
-# 도형 매핑. S&W 확장 범례(도형 이미지)의 모든 도형을 지원한다.
+# 도형 매핑. 표준 확장 범례(도형 이미지)의 모든 도형을 지원한다.
 # process=manual(사람이 하는 일), automated=시스템 자동수행(predefined process),
 # systematic_decision=시스템 자동판단(이중선 마름모), service_org=외부 서비스조직,
 # offpage=다른 프로세스로 연결(off-page reference), ipe=Information Produced by Entity(평행사변형)
@@ -256,7 +256,7 @@ def _lane_geom(n):
 
 def _draw_lane_band(slide, lanes):
     """Real horizontal swimlanes: one dark left label cell per dept and a
-    divider line across the canvas at every internal lane boundary (S&W 양식의
+    divider line across the canvas at every internal lane boundary (표준 양식의
     다부서 핸드오프 표현). Matches 정답지 SA-01/03/06/07 구조."""
     n = len(lanes)
     band_top, lane_h = _lane_geom(n)

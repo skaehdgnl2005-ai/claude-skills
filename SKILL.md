@@ -1,18 +1,18 @@
 ---
 name: icfr-flowchart
 description: >-
-  회계 업무기술서(내부회계관리제도 / K-ICFR 프로세스 문서)를 S&W 양식의
+  회계 업무기술서(내부회계관리제도 / K-ICFR 프로세스 문서)를 표준 양식의
   플로우차트로 변환한다. 사용자가 업무기술·통제표(또는 기존 플로우차트)를 주고
   "플로우차트로 만들어줘", "내부회계 플로우차트", "프로세스 흐름도", "업무흐름도 PPT",
   "process flowchart"를 요청할 때 사용. 통제(C)는 텍스트에서 매핑하고, 위험(W)은
   Claude가 초안을 제안한 뒤 사용자(회계사) 검수를 받는다. Mermaid 미리보기와
-  S&W 양식 .pptx 산출물을 함께 생성한다.
+  표준 양식 .pptx 산출물을 함께 생성한다.
 ---
 
 # ICFR Flowchart — 업무기술서 → 내부회계 플로우차트
 
 회계 업무기술서를 받아 **내부회계관리제도(K-ICFR) 프로세스 플로우차트**로 그린다.
-출력은 두 가지: (1) 빠른 **Mermaid 미리보기**, (2) 제출용 **S&W 양식 `.pptx`**.
+출력은 두 가지: (1) 빠른 **Mermaid 미리보기**, (2) 제출용 **표준 양식 `.pptx`**.
 
 ## 핵심 원칙
 
@@ -21,7 +21,7 @@ description: >-
    제안하되, **반드시 "초안"임을 명시하고 사용자에게 검수받은 뒤** 확정한다.
 2. **회계사 책임.** 이건 감사 산출물이다. 최종 정확성 책임은 사용자에게 있다.
    추론한 위험·통제·흐름은 항상 검토 대상으로 제시한다. 임의로 단정하지 않는다.
-3. **기존 양식 충실.** 도형 의미·색·레이아웃은 S&W 양식을 따른다 (reference/style.md).
+3. **기존 양식 충실.** 도형 의미·색·레이아웃은 표준 양식을 따른다 (reference/style.md).
 
 ## 워크플로우
 
@@ -268,7 +268,7 @@ python scripts/build_pptx.py <spec.json> <out.pptx>
 
 ## 참고 파일
 - `reference/spec-schema.md` — JSON spec 전체 스키마
-- `reference/style.md` — S&W 도형·색·레이아웃 규칙 (전체 도형표)
+- `reference/style.md` — 표준 도형·색·레이아웃 규칙 (전체 도형표)
 - `examples/FR-02.json`, `examples/FR-02.mmd`, `examples/FR-02.pptx` — 작동 예시
 - `examples/shape-legend.json` / `.pptx` / `.png` — **범례의 모든 도형**을 한 장에 렌더한 예시
   (terminator·manual·automated·document·system·decision·systematic_decision·
