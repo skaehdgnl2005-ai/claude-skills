@@ -1,0 +1,38 @@
+{
+  "mega_process": "재무보고",
+  "mega_process_no": "FR",
+  "sub_process": "전표관리",
+  "sub_process_no": "FR-02",
+  "departments": ["회계팀"],
+  "version": "2022_V1",
+  "date": "2022-00-00",
+  "nodes": [
+    { "id": "start", "type": "terminator", "label": "Start", "x": 0.46, "y": 0.07 },
+    { "id": "p1", "type": "process", "label": "전표입력", "x": 0.46, "y": 0.26 },
+    { "id": "sys", "type": "system", "label": "회계관리시스템", "x": 0.24, "y": 0.50 },
+    { "id": "p2", "type": "process", "label": "현업의\n증빙첨부", "x": 0.55, "y": 0.50 },
+    { "id": "p3", "type": "process", "label": "전표의 검토 및\n승인", "x": 0.24, "y": 0.74,
+      "controls": ["C1", "C2"], "risks": ["WA", "WB"] },
+    { "id": "p4", "type": "process", "label": "전표의 보관 및\n수정", "x": 0.68, "y": 0.74,
+      "controls": ["C3"], "risks": ["WC"] },
+    { "id": "end", "type": "terminator", "label": "End", "x": 0.68, "y": 0.93 }
+  ],
+  "edges": [
+    { "from": "start", "to": "p1", "fromSide": "S", "toSide": "N" },
+    { "from": "p1", "to": "sys", "fromSide": "S", "toSide": "N" },
+    { "from": "p2", "to": "sys", "fromSide": "W", "toSide": "E" },
+    { "from": "sys", "to": "p3", "fromSide": "S", "toSide": "N" },
+    { "from": "p3", "to": "p4", "fromSide": "E", "toSide": "W" },
+    { "from": "p4", "to": "end", "fromSide": "S", "toSide": "N" }
+  ],
+  "risks": {
+    "WA": "전표에 대한 검토 및 담당부서장의 승인절차가 부재하여 재무정보가 왜곡될 위험",
+    "WB": "검증절차의 수행이 적절히 이뤄지지 못해 잘못된 재무정보가 산출되거나, 회계자료간 서로 일치하지 않을 위험",
+    "WC": "회계전표 및 증빙이 분실되어 증명할 수 없는 회계정보가 생성될 가능성"
+  },
+  "controls": {
+    "C1": "전표승인",
+    "C2": "전표처리의 완전성 확인",
+    "C3": "회계전표와 증빙의 보관"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mega_process": "도형범례", "mega_process_no": "LEG",
+  "sub_process": "Shape Legend Test", "sub_process_no": "LEG-01",
+  "departments": ["현업","회계팀"], "version": "test", "date": "2026",
+  "edge_routing": "elbow",
+  "nodes": [
+    {"id":"n1","type":"terminator","label":"Start / End","x":0.12,"y":0.10},
+    {"id":"n2","type":"manual","label":"Manual Activity","x":0.38,"y":0.10},
+    {"id":"n3","type":"automated","label":"Automated Activity","x":0.64,"y":0.10},
+    {"id":"n4","type":"document","label":"Document","x":0.88,"y":0.10},
+    {"id":"n5","type":"system","label":"System","x":0.12,"y":0.40},
+    {"id":"n6","type":"decision","label":"Decision","x":0.38,"y":0.40},
+    {"id":"n7","type":"systematic_decision","label":"Systematic Decision","x":0.64,"y":0.40},
+    {"id":"n8","type":"service_org","label":"Service Organisation","x":0.88,"y":0.40},
+    {"id":"n9","type":"offpage","label":"Off-page reference","x":0.12,"y":0.72},
+    {"id":"n10","type":"ipe","label":"IPE","x":0.38,"y":0.72},
+    {"id":"n11","type":"process","label":"Doc w/ IPE badge","x":0.68,"y":0.72,"doc":"자금실적보고서","ipe":true,"controls":["C1"],"risks":["WA","RB"]}
+  ],
+  "edges": [{"from":"n1","to":"n2","fromSide":"E","toSide":"W","label":"예"}],
+  "risks": {"WA":"위험 W 예시 (what could go wrong)","RB":"위험 R 예시 (entity-level risk)"},
+  "controls": {"C1":"통제 C 예시"}
+}

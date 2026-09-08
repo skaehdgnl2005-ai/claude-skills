@@ -1,0 +1,31 @@
+# --- 빌드 산출물 (examples/ 의 골든 파일은 추적) ---
+out*.pptx
+*.tmp
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- 공통 ---
+node_modules/
+.next/
+out/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.vercel/
+.superpowers/
+.gstack/
+.playwright-mcp/
+test-results/
+playwright-report/
+*.db
+*.sqlite
